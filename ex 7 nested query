@@ -1,0 +1,55 @@
+SQL> select enum from empl19 where prno NOT IN (select prno from empl19 where enamee in('ajith','dhanya'));
+
+ENUM
+--------------------
+e2
+SQL> select count(enum) from empl19 where salary>(select avg(salary) from empl19);
+
+COUNT(ENUM)
+-----------
+          2
+e3
+SQL> select prno,enamee from empl19 where salary =(select max(salary) from empl19);
+
+PRNO                 ENAMEE
+-------------------- --------------------
+p4                SQL> select d.deptmname from departm19 d join projt19 p on d.deptmno=p.deptmno join empl19 e on e.prno=p.prno where e.age=(select min(age) from empl19);
+
+DEPTMNAME
+--------------------
+cse
+ece   dhanya
+SQL> select TO_CHAR(DATEOFJOIN,'Month') AS Join_Month,enum,enamee from empl19 order by TO_CHAR(DATEOFJOIN,'MM'),DATEOFJOIN;
+
+JOIN_MONTH                           ENUM                 ENAMEE
+------------------------------------ -------------------- --------------------
+July                                 e1                   ajith
+August                               e2                   ajit
+September                            e3                   aji
+September                            e4                   dhanya
+SQL> select TO_CHAR(DATEOFJOIN,'Month') AS join_Month,COUNT(*) AS No_OF_Employees from empl19 group by TO_CHAR(DATEOFJOIN,'Month'),TO_CHAR(DATEOFJOIN,'MM') order by TO_CHAR(DATEOFJOIN,'MM');
+
+JOIN_MONTH                           NO_OF_EMPLOYEES
+------------------------------------ ---------------
+July                                               1
+August                                             1
+September                                          2
+
+SQL> update empl19 set salary=salary+1000 where TO_CHAR(DATEOFJOIN,'MM')='03' and salary>(select avg(salary)from empl19);
+
+0 rows updated.
+SQL> select enum,enamee from empl19 where prno NOT IN (select prno from empl19 where enamee IN('ajith'));
+
+ENUM                 ENAMEE
+-------------------- --------------------
+e2                   ajit
+e3                   aji
+e4                   dhanya
+SQL> update empl19 set salary=salary*1.10 where age= (select max(age)from empl19);
+
+1 row updated.
+SQL> select enum,enamee from empl19 e join projt19 p on p.prno=e.prno join departm19 d on d.deptmno=p.deptmno where d.deptmname='cse' order by enamee;
+
+ENUM                 ENAMEE
+-------------------- --------------------
+e1                   ajith
