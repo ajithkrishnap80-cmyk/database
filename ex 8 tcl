@@ -1,0 +1,94 @@
+SQL> create table class19(id int,name varchar(100));
+
+Table created.
+SQL> insert into class19 values(201,'arun');
+
+1 row created.
+
+SQL> insert into class19 values(202,'tarun');
+
+1 row created.
+
+SQL> insert into class19 values(202,'haran');
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> insert into class19 values(203,'charan');
+
+1 row created.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> update class19 set id=205 where name='charan';
+
+1 row updated.
+
+SQL> update class19 set id=215 where name='adi';
+
+1 row updated.
+SQL> insert into class19(id,name) values(210,'ram');
+
+1 row created.
+
+SQL> SAVEPOINT A;
+
+Savepoint created.
+
+SQL> insert into class19(id,name) values(211,'praveen');
+
+1 row created.
+
+SQL> SAVEPOINT B;
+
+Savepoint created.
+
+SQL> insert into class19(id,name) values(212,'adi');
+
+1 row created.
+
+SQL> SAVEPOINT C;
+SQL> SELECT * FROM class19;
+        ID NAME
+---------- ----------------------------------------------------------------------------------------------------
+       201 arun
+       202 tarun
+       202 haran
+       203 charan
+       210 ram
+       211 praveen
+       212 adi
+before
+SQL> SELECT * FROM class19;
+
+        ID NAME
+---------- ----------------------------------------------------------------------------------------------------
+       201 arun
+       202 tarun
+       202 haran
+       205 charan
+       210 ram
+       211 praveen
+       215 adi
+after
+SQL> rollback to C;
+
+Rollback complete.
+
+SQL> SELECT * FROM class19;
+
+        ID NAME
+---------- ----------------------------------------------------------------------------------------------------
+       201 arun
+       202 tarun
+       202 haran
+       203 charan
+       210 ram
+       211 praveen
+       212 adi
+7 rows selected.
